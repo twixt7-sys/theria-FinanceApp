@@ -14,10 +14,12 @@ interface NavPillButtonProps {
 }
 
 /**
- * One pill slot. Inactive buttons are icon-only 44px targets; the active
- * button grows to show its label on a sliding accent-filled pill shared
- * (via `layoutId`) with whichever button was previously active, so the
- * highlight glides between destinations instead of popping.
+ * One pill slot. Inactive buttons are icon-only targets. The active button is
+ * enclosed in a dark grey capsule — the label (in the module's accent color)
+ * centered in it, and the icon inside a circle on the right, filled with the
+ * module's accent and matching the page indicator's 36px circle. The capsule is shared (via
+ * `layoutId`) with whichever button was previously active, so it glides
+ * between destinations instead of popping.
  */
 export const NavPillButton: React.FC<NavPillButtonProps> = ({
   item,
@@ -40,35 +42,38 @@ export const NavPillButton: React.FC<NavPillButtonProps> = ({
       title={item.label}
       onClick={onClick}
       style={accentVars(accentKey)}
-      className="relative flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full"
+      className="relative flex h-11 min-w-10 shrink-0 items-center justify-center rounded-full"
     >
       {isActive && (
         <motion.span
           layoutId="nav-active-pill"
           transition={reduceMotion ? { duration: 0 } : ACTIVE_SPRING}
-          className="absolute inset-0 rounded-full module-accent-solid shadow-sm"
+          className="absolute inset-0 rounded-full bg-neutral-800 dark:bg-black/45"
         />
       )}
-      <span
-        className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 px-2.5 text-muted-foreground"
-        style={isActive ? { color: 'var(--module-accent-fg)' } : undefined}
-      >
-        <Icon size={20} strokeWidth={isActive ? 2.5 : 2} className="shrink-0" />
-        <AnimatePresence initial={false}>
-          {isActive && (
+      {isActive ? (
+        <span className="relative z-10 flex min-w-0 items-center justify-center gap-1 pl-2.5 pr-[3px]">
+          <AnimatePresence initial={false}>
             <motion.span
               key="label"
               initial={reduceMotion ? false : { opacity: 0, width: 0 }}
               animate={{ opacity: 1, width: 'auto' }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, width: 0 }}
               transition={reduceMotion ? { duration: 0 } : LABEL_TRANSITION}
-              className="max-w-[3.5rem] overflow-hidden truncate whitespace-nowrap text-xs font-semibold"
+              className="max-w-[4.5rem] overflow-hidden truncate whitespace-nowrap text-center text-xs font-semibold leading-none text-[var(--module-accent)]"
             >
               {item.label}
             </motion.span>
-          )}
-        </AnimatePresence>
-      </span>
+          </AnimatePresence>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full module-accent-solid">
+            <Icon size={18} strokeWidth={2.25} />
+          </span>
+        </span>
+      ) : (
+        <span className="relative z-10 flex items-center justify-center px-2.5 text-muted-foreground">
+          <Icon size={20} strokeWidth={2} className="shrink-0" />
+        </span>
+      )}
     </button>
   );
 };

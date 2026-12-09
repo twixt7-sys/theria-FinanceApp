@@ -8,8 +8,8 @@ import { NavPill } from './NavPill';
 
 interface BottomNavProps {
   screen: Screen;
-  /** Null on screens where the FAB makes no sense (e.g. chat) — the home
-   *  button and pill still render, just without a third slot. */
+  /** Null where the FAB makes no sense (nested pages) — the home button and
+   *  pill still render, just without a third slot. */
   fab: FloatingActionButtonProps | null;
 }
 
@@ -30,16 +30,21 @@ export const BottomNav: React.FC<BottomNavProps> = ({ screen, fab }) => {
     Math.max(navGroupIndexForScreen(screen), 0),
   );
 
-  // Arriving on a screen turns the pill to the page that holds it. Flipping
-  // pages by hand never navigates, and on Home or a utility screen (no page
-  // holds those) the pill stays where the user left it.
+  // Arriving on a screen turns the pill to the page that holds it. On Home or
+  // a utility screen (no page holds those) the pill stays where the user left
+  // it.
   useEffect(() => {
     const index = navGroupIndexForScreen(screen);
     if (index >= 0) setGroupIndex(index);
   }, [screen]);
 
   const go = (target: Screen) => navigate(pathFor(target));
-  const nextPage = () => setGroupIndex((index) => (index + 1) % NAV_GROUPS.length);
+  // Flipping a page opens its leftmost module; the effect above then agrees.
+  const nextPage = () => {
+    const next = (groupIndex + 1) % NAV_GROUPS.length;
+    setGroupIndex(next);
+    go(NAV_GROUPS[next].items[0].id);
+  };
 
   const fabOpen = Boolean(fab?.isOpen);
 
@@ -53,7 +58,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({ screen, fab }) => {
         className="pointer-events-none absolute -top-20 inset-x-0 bottom-0 bg-gradient-to-t from-slate-300/55 via-slate-200/55 to-transparent dark:from-black/35 dark:via-black/35 dark:to-transparent"
       />
 
-      <div className="relative flex items-center justify-center gap-1 px-3 pb-nav-row">
+      {/* No gap or side padding: the 56px slots around the home button and FAB
+          already inset their circles by 4px on each side. */}
+      <div className="relative flex items-center justify-center pb-nav-row">
         <motion.div
           animate={{
             opacity: fabOpen ? 0 : 1,
@@ -64,7 +71,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ screen, fab }) => {
           style={{ pointerEvents: fabOpen ? 'none' : 'auto' }}
           aria-hidden={fabOpen}
           data-tour="bottom-nav"
-          className="flex items-center gap-1"
+          className="flex min-w-0 items-center"
         >
           <NavHomeButton isActive={screen === 'home'} onClick={() => go('home')} />
           <NavPill

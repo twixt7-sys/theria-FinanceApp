@@ -214,11 +214,11 @@ const ShellChrome: React.FC = () => {
       <BottomNav
         screen={screen}
         fab={
-          // The chat composer owns the bottom of the screen; a floating add
-          // button would sit on top of it and means nothing in a conversation.
           // Nested pages carry their own add actions (an account page's
           // Income/Expense/Transfer), so the FAB would only lead away.
-          screen === 'chat' || nested
+          // Adding means nothing in a conversation, so in chat the FAB is the
+          // way out instead.
+          nested
             ? null
             : {
                 onAddStream: () => openAdd('stream'),
@@ -232,6 +232,11 @@ const ShellChrome: React.FC = () => {
                 onGuideActionUsed: dismissCurrentFabGuide,
                 onGuideDismiss: dismissCurrentFabGuide,
                 directAction: fabDirectAction,
+                white: screen === 'home',
+                closeAction:
+                  screen === 'chat'
+                    ? { label: 'Close chat', onClick: () => navigate(pathFor('home')) }
+                    : null,
               }
         }
       />

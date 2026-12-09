@@ -9,9 +9,9 @@ interface NavPageButtonProps {
 }
 
 /**
- * A white circle carrying the current page number. Tapping it swaps the pill's
- * three module buttons for the next page's, wrapping back to the first. White
- * in both themes, so it reads as a control rather than as a fourth module.
+ * A light grey circle carrying the current page number. Tapping it swaps the
+ * pill's three module buttons for the next page's, wrapping back to the first.
+ * Grey in both themes, so it reads as a control rather than as a fourth module.
  */
 export const NavPageButton: React.FC<NavPageButtonProps> = ({
   groupIndex,
@@ -31,7 +31,7 @@ export const NavPageButton: React.FC<NavPageButtonProps> = ({
       title={label}
       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-xs font-bold tabular-nums text-neutral-900 shadow-md ring-1 ring-black/10">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-300 text-xs font-bold tabular-nums text-neutral-900 shadow-md ring-1 ring-black/10">
         <motion.span
           key={page}
           initial={reduceMotion ? false : { opacity: 0, y: 4 }}
