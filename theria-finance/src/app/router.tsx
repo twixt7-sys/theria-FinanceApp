@@ -17,6 +17,9 @@ const StreamsScreen = lazy(() => import('../features/streams/screens/StreamsScre
 const AccountsScreen = lazy(() => import('../features/account_management/screens/AccountsScreen').then((m) => ({ default: m.AccountsScreen })));
 const AccountDetailScreen = lazy(() => import('../features/account_management/screens/AccountDetailScreen').then((m) => ({ default: m.AccountDetailScreen })));
 const AnalysisScreen = lazy(() => import('../features/analysis/screens/AnalysisScreen').then((m) => ({ default: m.AnalysisScreen })));
+const CalendarScreen = lazy(() => import('../features/calendar/screens/CalendarScreen').then((m) => ({ default: m.CalendarScreen })));
+const NotesScreen = lazy(() => import('../features/notes/screens/NotesScreen').then((m) => ({ default: m.NotesScreen })));
+const AchievementsScreen = lazy(() => import('../features/achievements/screens/AchievementsScreen').then((m) => ({ default: m.AchievementsScreen })));
 const ProfileScreen = lazy(() => import('../features/profile/screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 const RecentActivityScreen = lazy(() => import('../features/activity_logging/screens/RecentActivityScreen').then((m) => ({ default: m.RecentActivityScreen })));
 const NotificationsScreen = lazy(() => import('../features/notifications/screens/NotificationsScreen').then((m) => ({ default: m.NotificationsScreen })));
@@ -118,6 +121,9 @@ export const router = createBrowserRouter([
       { path: 'savings', element: <SavingsRoute /> },
       { path: 'analysis', element: <AnalysisRoute /> },
       { path: 'activity', element: <ActivityRoute /> },
+      { path: 'calendar', element: <CalendarScreen /> },
+      { path: 'notes', element: <NotesScreen /> },
+      { path: 'achievements', element: <AchievementsScreen /> },
       { path: 'accounts', element: <AccountsRoute /> },
       { path: 'accounts/:accountId', element: <AccountDetailRoute /> },
       { path: 'streams', element: <StreamsRoute /> },

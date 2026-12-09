@@ -13,6 +13,7 @@ export function isEffectivelyEmpty(data: TheriaData): boolean {
     data.records.length > 0 ||
     data.budgets.length > 0 ||
     data.savings.length > 0 ||
+    data.notes.length > 0 ||
     data.streams.some((stream) => stream.id !== UNACCOUNTED_STREAM_ID);
   return !madeSomething;
 }
@@ -72,6 +73,7 @@ export function remapIds(data: TheriaData): TheriaData {
       accountId: ref(saving.accountId)!,
       categoryId: ref(saving.categoryId),
     })),
+    notes: data.notes.map((note) => ({ ...note, id: idMap.get(note.id)! })),
   };
 }
 
@@ -84,6 +86,7 @@ export function mergeData(cloud: TheriaData, incoming: TheriaData): TheriaData {
     records: [...cloud.records, ...incoming.records],
     budgets: [...cloud.budgets, ...incoming.budgets],
     savings: [...cloud.savings, ...incoming.savings],
+    notes: [...cloud.notes, ...incoming.notes],
     // The system stream is a singleton, so never add a second copy.
     streams: [
       ...cloud.streams,

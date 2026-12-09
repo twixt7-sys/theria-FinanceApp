@@ -29,6 +29,7 @@ import { TimeFilter } from '../../shared/components/TimeFilter';
 import { TutorialOverlay } from '../../shared/components/TutorialOverlay';
 import { SplashScreen } from '../../features/authentication/screens/SplashScreen';
 import { TerryFloat } from '../../features/terry/TerryFloat';
+import { TerryHero } from '../../features/terry/TerryHero';
 import { OnboardingScreen } from '../../features/onboarding/screens/OnboardingScreen';
 import { UiProvider, useUi, type ModalName } from '../state/UiContext';
 import type { ModuleAccentKey } from '../../shared/theme/moduleAccents';
@@ -57,6 +58,7 @@ const FAB_DIRECT_ACTIONS: Partial<
   accounts: { label: 'Add Account', modal: 'account', accentKey: 'accounts' },
   budget: { label: 'Add Budget', modal: 'budget', accentKey: 'budget' },
   savings: { label: 'Add Savings', modal: 'savings', accentKey: 'savings' },
+  notes: { label: 'Add Note', modal: 'note', accentKey: 'notes' },
 };
 
 const ShellChrome: React.FC = () => {
@@ -256,9 +258,10 @@ const ShellChrome: React.FC = () => {
       />
 
       {/* Terry's floating bubble opens the chat, so it disappears once you're
-          in it — and while the FAB's quick-actions menu is open, so the two
-          floating affordances never compete for the same corner of the screen. */}
+          in it. While the FAB's quick-actions menu is open the bubble steps
+          aside and a big Terry takes the free space instead. */}
       {screen !== 'chat' && !fabOpen && <TerryFloat />}
+      {screen !== 'chat' && fabOpen && <TerryHero onOpenChat={() => setFabOpen(false)} />}
 
       <GlobalModals />
       <AlertContainer alerts={alerts} onRemove={removeAlert} />

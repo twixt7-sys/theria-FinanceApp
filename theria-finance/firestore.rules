@@ -9,7 +9,7 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if isOwner(uid);
 
-      // accounts, streams, categories, records, budgets, savings, terryChat
+      // accounts, streams, categories, records, budgets, savings, notes, terryChat
       match /{document=**} {
         allow read, write: if isOwner(uid);
       }

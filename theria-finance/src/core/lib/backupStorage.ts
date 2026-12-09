@@ -1,7 +1,7 @@
 import { STORAGE_KEYS } from '../constants/appStorage';
 import { readJsonFromLocalStorage, writeJsonToLocalStorage } from './localStorageJson';
 import { COLLECTION_KEYS } from '../domain/types';
-import type { TheriaData } from '../domain/types';
+import type { CollectionKey, TheriaData } from '../domain/types';
 
 /**
  * "Auto backup" here means Theria keeps a live "last saved" timestamp as the
@@ -57,10 +57,16 @@ export function downloadBackupFile(data: TheriaData): void {
   URL.revokeObjectURL(url);
 }
 
+/** Collections added after backups were already in the wild; older files lack them. */
+const ADDED_LATER: readonly CollectionKey[] = ['notes'];
+
 /** Structural check only — malformed collections are rejected before touching state. */
 function isTheriaData(value: unknown): value is TheriaData {
   if (!value || typeof value !== 'object') return false;
-  return COLLECTION_KEYS.every((key) => Array.isArray((value as Record<string, unknown>)[key]));
+  return COLLECTION_KEYS.every((key) => {
+    const collection = (value as Record<string, unknown>)[key];
+    return Array.isArray(collection) || (collection === undefined && ADDED_LATER.includes(key));
+  });
 }
 
 export class BackupParseError extends Error {}
@@ -91,5 +97,5 @@ export async function parseBackupFile(file: File): Promise<TheriaData> {
     throw new BackupParseError('That file is not a Theria backup.');
   }
 
-  return candidate;
+  return { ...candidate, notes: candidate.notes ?? [] };
 }

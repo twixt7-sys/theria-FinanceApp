@@ -27,6 +27,9 @@ const guestData = (): TheriaData => ({
   savings: [
     { id: '50', name: 'Trip', accountId: '2', target: 500, current: 50, note: '', color: '#0f0', photoUrl: '', iconName: 'Plane', period: 'yearly', startDate: 'x', endDate: 'y', createdAt: 'x' },
   ],
+  notes: [
+    { id: '60', title: 'Rent', body: 'Due Friday', date: '2026-07-03', createdAt: 'x' },
+  ],
 });
 
 describe('isEffectivelyEmpty', () => {

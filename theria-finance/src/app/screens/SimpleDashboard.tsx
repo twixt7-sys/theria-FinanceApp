@@ -21,6 +21,8 @@ import {
   Waves,
   X,
 } from '@/shared/icons';
+import { FinanceOverviewCard } from './dashboard/FinanceOverviewCard';
+import { TrendsOverviewCard } from './dashboard/TrendsOverviewCard';
 import { SimpleModeHint } from '../../shared/components/SimpleModeHint';
 import { TerryPanel } from '../../features/terry/TerryPanel';
 import { buildDashboardTerry } from '../../features/terry/terryLines';
@@ -61,6 +63,8 @@ interface SimpleDashboardProps {
   streams?: Stream[];
   topSpending?: SpendingCategorySummary[];
   topIncome?: SpendingCategorySummary[];
+  previousIncome?: number;
+  previousExpenses?: number;
   onNavigate?: (screen: string) => void;
   onQuickAddRecord?: (type: 'income' | 'expense' | 'transfer') => void;
 }
@@ -74,6 +78,14 @@ const WIDGET_INFO: Record<SimpleDashboardWidgetId, { title: string; description:
   budgets: { title: 'Budget check', description: 'How your budgets are holding up' },
   savings: { title: 'Savings', description: 'Progress toward your goals and funds' },
   accounts: { title: 'My accounts', description: 'Your accounts at a glance' },
+  financeOverview: {
+    title: 'Spending & income overview',
+    description: 'Category breakdown charts for money out and money in',
+  },
+  trendsOverview: {
+    title: 'Trends overview',
+    description: 'Cashflow, budget health and savings momentum',
+  },
 };
 
 const widgetTitle = (id: SimpleDashboardLayoutId) =>
@@ -92,6 +104,8 @@ export const SimpleDashboard: React.FC<SimpleDashboardProps> = ({
   streams = [],
   topSpending = [],
   topIncome = [],
+  previousIncome = 0,
+  previousExpenses = 0,
   onNavigate,
   onQuickAddRecord,
 }) => {
@@ -713,6 +727,16 @@ export const SimpleDashboard: React.FC<SimpleDashboardProps> = ({
     );
   };
 
+  const overviewProps = {
+    records,
+    totalIncome,
+    totalExpenses,
+    previousIncome,
+    previousExpenses,
+    formatCurrency,
+    onNavigate,
+  };
+
   const renderDivider = () => (
     <div className="flex items-center gap-3 px-2 py-1" aria-hidden>
       <span className="h-px flex-1 bg-border/70" />
@@ -740,6 +764,10 @@ export const SimpleDashboard: React.FC<SimpleDashboardProps> = ({
         return renderSavingsWidget();
       case 'accounts':
         return renderAccountsWidget();
+      case 'financeOverview':
+        return <FinanceOverviewCard {...overviewProps} />;
+      case 'trendsOverview':
+        return <TrendsOverviewCard {...overviewProps} />;
       default:
         return null;
     }

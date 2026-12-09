@@ -1,8 +1,10 @@
 import {
+  Award,
   BarChart3,
+  CalendarDays,
   FileText,
-  Home,
   PiggyBank,
+  StickyNote,
   Target,
   Wallet,
   Waves,
@@ -22,6 +24,9 @@ export const SCREENS = [
   'streams',
   'accounts',
   'analysis',
+  'calendar',
+  'notes',
+  'achievements',
   'profile',
   'activity',
   'notifications',
@@ -65,6 +70,9 @@ export const SCREEN_TITLES: Record<Screen, string> = {
   streams: 'Streams',
   accounts: 'Accounts',
   analysis: 'Analysis',
+  calendar: 'Calendar',
+  notes: 'Notes',
+  achievements: 'Achievements',
   profile: 'Profile',
   activity: 'Recent Activity',
   notifications: 'Notifications',
@@ -102,12 +110,10 @@ export const SCROLL_LOCK_SCREENS: readonly Screen[] = ['records', 'chat'];
 export type NavItem = { id: Screen; icon: LucideIcon; label: string };
 export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 
-/** Pinned as the pill's first slot; never swaps out with a group. */
-export const NAV_HOME_ITEM: NavItem = { id: 'home', icon: Home, label: 'Home' };
-
 /**
- * The bottom nav's two swappable groups. Both hold exactly three items so
- * the pill's width stays stable across a switch-toggle. Accent colors are
+ * The bottom nav's pages, in the order the page button cycles through them.
+ * Each holds exactly three items so the pill's width stays stable across a
+ * swap. Home is not listed: it has its own button beside the pill. Accent colors are
  * NOT declared here — they live in shared/theme/moduleAccents.ts, keyed by
  * the same `id`, so there is exactly one place a module's color is defined.
  */
@@ -128,6 +134,16 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { id: 'savings', icon: PiggyBank, label: 'Savings' },
       { id: 'budget', icon: Target, label: 'Budget' },
       { id: 'analysis', icon: BarChart3, label: 'Analysis' },
+    ],
+  },
+  {
+    id: 'journal',
+    label: 'Journal',
+    items: [
+      { id: 'calendar', icon: CalendarDays, label: 'Calendar' },
+      { id: 'notes', icon: StickyNote, label: 'Notes' },
+      // Short label: the pill truncates anything longer than "Analysis".
+      { id: 'achievements', icon: Award, label: 'Timeline' },
     ],
   },
 ];

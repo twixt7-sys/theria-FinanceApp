@@ -37,6 +37,7 @@ const seed = (): TheriaData => ({
     { id: 'b1', streamId: 's1', name: 'Groceries', limit: 500, period: 'monthly', startDate: currentMonthDay(1), endDate: currentMonthDay(lastDayOfCurrentMonth), createdAt: '2026-07-01T00:00:00.000Z' },
   ],
   savings: [],
+  notes: [],
 });
 
 /**

@@ -26,7 +26,7 @@ export const NavPillButton: React.FC<NavPillButtonProps> = ({
   reduceMotion,
 }) => {
   const Icon = item.icon;
-  // NAV_HOME_ITEM and every NAV_GROUPS entry share ids with MODULE_ACCENT_KEYS
+  // Every NAV_GROUPS entry shares its id with MODULE_ACCENT_KEYS
   // by construction, so this narrows safely without a second lookup table.
   const accentKey = isModuleAccentKey(item.id) ? item.id : 'home';
 

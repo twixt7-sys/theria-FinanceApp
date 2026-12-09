@@ -104,6 +104,7 @@ export const SettingsScreen: React.FC = () => {
     records,
     budgets,
     savings,
+    notes,
     clearDatabase,
     populateDatabase,
     importData,
@@ -132,7 +133,7 @@ export const SettingsScreen: React.FC = () => {
     }
     if (!autoBackup) return;
     setLastBackupAt(markBackedUpNow());
-  }, [accounts, streams, categories, records, budgets, savings, autoBackup]);
+  }, [accounts, streams, categories, records, budgets, savings, notes, autoBackup]);
 
   const handleAutoBackupChange = (enabled: boolean) => {
     setAutoBackup(enabled);
@@ -147,6 +148,7 @@ export const SettingsScreen: React.FC = () => {
       records,
       budgets: budgets.map(({ spent: _spent, ...rest }) => rest),
       savings,
+      notes,
     };
     downloadBackupFile(exportPayload);
     setLastBackupAt(markBackedUpNow());

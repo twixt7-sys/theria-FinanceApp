@@ -32,4 +32,5 @@ export const COLLECTION_STORAGE_KEYS = {
   records: 'theria-records',
   budgets: 'theria-budgets',
   savings: 'theria-savings',
+  notes: 'theria-notes',
 } as const;
