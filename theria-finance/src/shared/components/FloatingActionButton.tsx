@@ -116,6 +116,10 @@ export interface FloatingActionButtonProps {
   onGuideActionUsed?: () => void;
   onGuideDismiss?: () => void;
   directAction?: DirectFabAction | null;
+  /** When set, the FAB is an X that leaves the current screen (e.g. chat). */
+  closeAction?: { label: string; onClick: () => void } | null;
+  /** A white button with an accent-colored plus, instead of accent-filled. */
+  white?: boolean;
 }
 
 export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
@@ -130,11 +134,16 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
   onGuideActionUsed,
   onGuideDismiss,
   directAction = null,
+  closeAction = null,
+  white = false,
 }) => {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
-  const isFabOpen = directAction ? false : isOpen !== undefined ? isOpen : internalIsOpen;
+  const isFabOpen =
+    directAction || closeAction ? false : isOpen !== undefined ? isOpen : internalIsOpen;
+  // The red X: closes the open menu, or leaves the screen for closeAction.
+  const showsClose = isFabOpen || Boolean(closeAction);
   const handleToggle = onToggle || (() => setInternalIsOpen(!internalIsOpen));
-  const hasGuide = Boolean(simpleModeGuide?.message);
+  const hasGuide = Boolean(simpleModeGuide?.message) && !closeAction;
   const showTooltip = hasGuide && !isFabOpen;
   const showMainPulse = hasGuide && !isFabOpen;
   const emphasisLabel = simpleModeGuide
@@ -367,27 +376,33 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
             <motion.button
               type="button"
               onClick={
-                directAction
-                  ? () => handleAction(directAction.onClick, directAction.label)
-                  : handleToggle
+                closeAction
+                  ? closeAction.onClick
+                  : directAction
+                    ? () => handleAction(directAction.onClick, directAction.label)
+                    : handleToggle
               }
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
-              animate={{ rotate: isFabOpen ? 45 : 0 }}
+              animate={{ rotate: showsClose ? 45 : 0 }}
               transition={{ rotate: { type: 'spring', stiffness: 400, damping: 25 } }}
               // Sourced from moduleAccents so the FAB is blue on Records, yellow on
               // Streams, etc. — and cross-fades between them via transition-colors
               // instead of hard-cutting, since it's a CSS variable, not a class swap.
-              style={isFabOpen ? undefined : accentVars(directAction ? directAction.accentKey : 'home')}
+              style={showsClose ? undefined : accentVars(directAction ? directAction.accentKey : 'home')}
               className={cn(
                 'relative z-[1] flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-shadow transition-colors',
-                isFabOpen
+                showsClose
                   ? 'bg-destructive text-white hover:bg-destructive/90'
-                  : 'module-accent-solid hover:shadow-xl',
+                  : white
+                    ? 'bg-white text-[var(--module-accent)] ring-1 ring-black/10 hover:shadow-xl'
+                    : 'module-accent-solid hover:shadow-xl',
                 showMainPulse && 'ring-2 ring-[var(--fab-emphasis)] ring-offset-2 ring-offset-background',
               )}
               aria-label={
-                directAction?.label ?? (hasGuide ? simpleModeGuide?.message : 'Open quick actions')
+                closeAction?.label ??
+                directAction?.label ??
+                (hasGuide ? simpleModeGuide?.message : 'Open quick actions')
               }
             >
               <Plus size={24} strokeWidth={2.5} />

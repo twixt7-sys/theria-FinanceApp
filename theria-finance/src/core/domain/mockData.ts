@@ -1,5 +1,5 @@
 import { netEffectOnAccount } from './ledger';
-import type { Account, Budget, Category, LedgerRecord, Savings, Stream, TheriaData } from './types';
+import type { Account, Budget, Category, LedgerRecord, Note, Savings, Stream, TheriaData } from './types';
 
 /** Dev-only sample dataset behind Settings → Developer → "Populate database". */
 export function buildRichMockData(): TheriaData {
@@ -164,5 +164,11 @@ export function buildRichMockData(): TheriaData {
     initialBalance: displayBalance - netEffectOnAccount(rest.id, records),
   }));
 
-  return { categories, accounts, streams, records, budgets, savings };
+  const thisMonth = now.getMonth();
+  const notes: Note[] = [
+    { id: 'nt-1', title: 'Rent due', body: 'Pay before the 5th to avoid the late fee.', date: toDateOnly(0, thisMonth, 5), pinned: true, createdAt: toIso(0, thisMonth, 1) },
+    { id: 'nt-2', title: 'Review subscriptions', body: 'Cancel the ones unused this quarter.', date: toDateOnly(0, thisMonth, 12), createdAt: toIso(0, thisMonth, 2) },
+  ];
+
+  return { categories, accounts, streams, records, budgets, savings, notes };
 }

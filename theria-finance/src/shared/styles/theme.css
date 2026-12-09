@@ -81,6 +81,18 @@
   --accent-analysis-fg: #FFFFFF;
   --accent-analysis-text: #9333EA;
 
+  --accent-calendar: #0D9488;
+  --accent-calendar-fg: #FFFFFF;
+  --accent-calendar-text: #0F766E;
+
+  --accent-notes: #FACC15;
+  --accent-notes-fg: #1C1917;
+  --accent-notes-text: #A16207;
+
+  --accent-achievements: #E11D48;
+  --accent-achievements-fg: #FFFFFF;
+  --accent-achievements-text: #BE123C;
+
   --accent-activity: #64748B;
   --accent-activity-fg: #FFFFFF;
   --accent-activity-text: #475569;
@@ -169,6 +181,9 @@
   --accent-savings-text: #F472B6;
   --accent-budget-text: #FDBA74;
   --accent-analysis-text: #C084FC;
+  --accent-calendar-text: #2DD4BF;
+  --accent-notes-text: #FDE047;
+  --accent-achievements-text: #FB7185;
   --accent-activity-text: #94A3B8;
   --accent-notifications-text: #38BDF8;
   --accent-streak-text: #FB923C;

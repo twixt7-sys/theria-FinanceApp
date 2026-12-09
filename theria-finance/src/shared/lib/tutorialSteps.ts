@@ -86,7 +86,7 @@ const HOME_TOUR: TutorialStep[] = [
   {
     target: 'bottom-nav',
     title: 'Get around',
-    body: 'Jump between **Records, Streams, Budget, Savings** and more from here. The center button always brings you home.',
+    body: 'The **home** button brings you back here. Tap the **numbered circle** to flip between pages of tools, from records to your calendar.',
     mood: 'happy',
   },
   {

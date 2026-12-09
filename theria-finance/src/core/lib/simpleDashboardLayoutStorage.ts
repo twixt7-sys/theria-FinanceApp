@@ -9,6 +9,8 @@ export const SIMPLE_DASHBOARD_WIDGET_IDS = [
   'budgets',
   'savings',
   'accounts',
+  'financeOverview',
+  'trendsOverview',
 ] as const;
 
 export type SimpleDashboardWidgetId = (typeof SIMPLE_DASHBOARD_WIDGET_IDS)[number];

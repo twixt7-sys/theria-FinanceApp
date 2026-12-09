@@ -11,6 +11,7 @@ export type ModalName =
   | 'savings'
   | 'account'
   | 'stream'
+  | 'note'
   | 'customDate';
 
 interface UiContextType {
@@ -51,6 +52,7 @@ const SCREEN_FOR_MODAL: Record<Exclude<ModalName, 'customDate'>, Screen> = {
   savings: 'savings',
   account: 'accounts',
   stream: 'streams',
+  note: 'notes',
 };
 
 /**

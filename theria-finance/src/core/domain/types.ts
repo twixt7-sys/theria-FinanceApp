@@ -129,6 +129,18 @@ export interface Savings {
   resolved?: boolean;
 }
 
+/** A free-form note, pinned to a day so the calendar can show it there. */
+export interface Note {
+  id: string;
+  title: string;
+  body: string;
+  /** 'YYYY-MM-DD'. */
+  date: string;
+  /** Pinned notes sort to the top of the Notes screen. */
+  pinned?: boolean;
+  createdAt: string;
+}
+
 /* --- View shapes: stored data plus its derived fields, as handed to the UI --- */
 
 export type AccountView = Account & { balance: number };
@@ -142,6 +154,7 @@ export interface TheriaData {
   records: LedgerRecord[];
   budgets: Budget[];
   savings: Savings[];
+  notes: Note[];
 }
 
 export type CollectionKey = keyof TheriaData;
@@ -153,6 +166,7 @@ export const COLLECTION_KEYS: CollectionKey[] = [
   'records',
   'budgets',
   'savings',
+  'notes',
 ];
 
 /** The system stream that absorbs otherwise-unattributed movement. */
@@ -175,4 +189,5 @@ export const emptyData = (): TheriaData => ({
   records: [],
   budgets: [],
   savings: [],
+  notes: [],
 });

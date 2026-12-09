@@ -3,11 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   LogOut,
   User,
-  Wallet,
   Clock,
-  Target,
-  PiggyBank,
-  BarChart3,
   Flame,
   Home,
   Newspaper,
@@ -15,14 +11,13 @@ import {
   Settings,
   Info,
   ChevronUp,
-  FileText as RecordsIcon,
-  Waves,
   Sparkles,
   SlidersHorizontal,
 } from '@/shared/icons';
 import { useAuth } from '../../core/state/AuthContext';
 import { useTheme } from '../../core/state/ThemeContext';
 import { useSimpleMode } from '../../core/state/SimpleModeContext';
+import { NAV_GROUPS, SCREEN_TITLES } from '../../app/routes';
 import { accentVars, type ModuleAccentKey } from '../theme/moduleAccents';
 import { ThemeModeToggle } from './ThemeModeToggle';
 import { TheriaBrandLogo, TheriaBrandWordmark } from './TheriaBrandLogo';
@@ -59,7 +54,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { icon: Newspaper, label: 'Newsfeed', screen: 'newsfeed' },
     { icon: Bell, label: 'Notifs', screen: 'notifications' },
     { icon: Clock, label: 'Activity', screen: 'activity' },
-    { icon: BarChart3, label: 'Analysis', screen: 'analysis' },
   ];
 
   type SidebarGridItem = {
@@ -69,16 +63,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
     featureColor?: ModuleAccentKey;
   };
 
-  const featurePrimaryItems: SidebarGridItem[] = [
-    { icon: RecordsIcon, label: 'Records', screen: 'records', featureColor: 'records' },
-    { icon: Waves, label: 'Streams', screen: 'streams', featureColor: 'streams' },
-    { icon: Wallet, label: 'Accounts', screen: 'accounts', featureColor: 'accounts' },
-  ];
-
-  const featureSecondaryItems: SidebarGridItem[] = [
-    { icon: Target, label: 'Budget', screen: 'budget', featureColor: 'budget' },
-    { icon: PiggyBank, label: 'Savings', screen: 'savings', featureColor: 'savings' },
-  ];
+  // Read from the bottom nav's pages so the two never list different modules;
+  // one grid row per nav page.
+  const featureItems: SidebarGridItem[] = NAV_GROUPS.flatMap((group) =>
+    group.items.map((item) => ({
+      icon: item.icon,
+      label: SCREEN_TITLES[item.id],
+      screen: item.id,
+      featureColor: item.id as ModuleAccentKey,
+    })),
+  );
 
   const isItemActive = (screen: string) =>
     screen === 'newsfeed'
@@ -133,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         aria-current={isActive ? 'page' : undefined}
         style={item.featureColor ? accentVars(item.featureColor) : undefined}
         className={cn(
-          'group relative flex w-full items-center gap-2 rounded-xl border border-transparent px-2 py-2 text-left transition-all',
+          'group relative flex w-full min-w-0 flex-col items-center gap-1 rounded-xl border border-transparent px-1 py-2 text-center transition-all',
           'hover:bg-sidebar-accent/50 active:bg-sidebar-accent/70',
           isActive && ACTIVE_HIGHLIGHT,
         )}
@@ -152,7 +146,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
         <span
           className={cn(
-            'min-w-0 flex-1 truncate text-[10px] font-semibold leading-tight',
+            'w-full truncate text-[10px] font-semibold leading-tight',
             isActive ? 'text-sidebar-foreground' : 'text-muted-foreground group-hover:text-sidebar-foreground',
           )}
         >
@@ -263,8 +257,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       transition={{ duration: 0.18, ease: 'easeOut' }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-1 grid grid-cols-2 gap-1">
-                        {[...featurePrimaryItems, ...featureSecondaryItems].map(renderFeatureTile)}
+                      <div className="mt-1 grid grid-cols-3 gap-1">
+                        {featureItems.map(renderFeatureTile)}
                       </div>
                     </motion.div>
                   )}

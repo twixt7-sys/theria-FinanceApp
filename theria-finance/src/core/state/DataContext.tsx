@@ -23,6 +23,7 @@ import type {
   CategoryScope,
   CollectionKey,
   LedgerRecord,
+  Note,
   Savings,
   Stream,
   TheriaData,
@@ -35,6 +36,7 @@ export type {
   BudgetView,
   Category,
   LedgerRecord,
+  Note,
   Savings,
   Stream,
   TheriaData,
@@ -86,6 +88,7 @@ interface DataContextType {
   /** Budgets with their derived `spent`. */
   budgets: BudgetView[];
   savings: Savings[];
+  notes: Note[];
   addAccount: (account: NewItem<Account>) => Account;
   updateAccount: (id: string, account: Partial<Account>) => void;
   deleteAccount: (id: string) => void;
@@ -108,6 +111,9 @@ interface DataContextType {
   addSavings: (savings: NewItem<Savings>) => void;
   updateSavings: (id: string, savings: Partial<Savings>) => void;
   deleteSavings: (id: string) => void;
+  addNote: (note: NewItem<Note>) => void;
+  updateNote: (id: string, note: Partial<Note>) => void;
+  deleteNote: (id: string) => void;
   clearDatabase: () => void;
   populateDatabase: () => void;
   /** Wholesale restore from a backup file — replaces every local collection. */
@@ -156,7 +162,7 @@ export const DataProvider: React.FC<{
   }, [repo]);
 
   /**
-   * One CRUD trio per collection, generated rather than hand-written six times.
+   * One CRUD trio per collection, generated rather than hand-written each time.
    * `kind` is what the tutorial listens for.
    */
   const makeCrud = useCallback(
@@ -205,6 +211,7 @@ export const DataProvider: React.FC<{
   const recordsCrud = useMemo(() => makeCrud('records', 'record'), [makeCrud]);
   const budgetsCrud = useMemo(() => makeCrud('budgets', 'budget'), [makeCrud]);
   const savingsCrud = useMemo(() => makeCrud('savings', 'savings'), [makeCrud]);
+  const notesCrud = useMemo(() => makeCrud('notes', 'note'), [makeCrud]);
 
   const getCategoryUsage = useCallback<DataContextType['getCategoryUsage']>(
     (categoryId) => computeCategoryUsage(data, categoryId),
@@ -288,6 +295,7 @@ export const DataProvider: React.FC<{
       records: data.records,
       budgets,
       savings: data.savings,
+      notes: data.notes,
       addAccount: accountsCrud.add,
       updateAccount: accountsCrud.update,
       deleteAccount: accountsCrud.remove,
@@ -307,6 +315,9 @@ export const DataProvider: React.FC<{
       addSavings: savingsCrud.add,
       updateSavings: savingsCrud.update,
       deleteSavings: savingsCrud.remove,
+      addNote: notesCrud.add,
+      updateNote: notesCrud.update,
+      deleteNote: notesCrud.remove,
       clearDatabase: () => replaceAll(emptyData()),
       populateDatabase: () => replaceAll(buildRichMockData()),
       importData: replaceAll,
@@ -319,6 +330,7 @@ export const DataProvider: React.FC<{
       data.categories,
       data.records,
       data.savings,
+      data.notes,
       accountsCrud,
       streamsCrud,
       categoriesCrud,
@@ -327,6 +339,7 @@ export const DataProvider: React.FC<{
       recordsCrud,
       budgetsCrud,
       savingsCrud,
+      notesCrud,
       replaceAll,
       seedData,
     ],
