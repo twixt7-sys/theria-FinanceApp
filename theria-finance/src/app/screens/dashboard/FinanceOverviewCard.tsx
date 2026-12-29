@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles } from '@/shared/icons';
 import { motion, AnimatePresence } from 'motion/react';
 import { useData } from '../../../core/state/DataContext';
 import { cn } from '../../../shared/components/ui/utils';
+import { formatCompactCurrency } from '../../../shared/lib/compactCurrency';
 import { totalsByCategory, type CategoryTotal } from './categoryTotals';
 import type { OverviewCardProps } from './overviewTypes';
 
@@ -201,6 +202,12 @@ export const FinanceOverviewCard: React.FC<OverviewCardProps> = ({
     const periodTotal = isSpending ? totalExpenses : totalIncome;
     const chips = isSpending ? spendingInsightChips : incomeInsightChips;
     const centerLabel = isSpending ? 'Top spend' : 'Top source';
+    // The hole is narrower than a full amount like ₱6,783.00, so use the short
+    // form, as the balance ring does, and step the size down for long ones.
+    const centerTotal = selected?.total ?? 0;
+    const centerAmount = formatCompactCurrency(centerTotal, formatCurrency);
+    const centerAmountClass =
+      centerAmount.length > 8 ? 'text-[0.625rem]' : centerAmount.length > 6 ? 'text-xs' : 'text-sm';
     const emptyLabel = isSpending
       ? 'No expense breakdown for this period.'
       : 'No income breakdown for this period.';
@@ -209,7 +216,8 @@ export const FinanceOverviewCard: React.FC<OverviewCardProps> = ({
       <div className="space-y-2.5">
         <div className="flex items-center gap-3">
           <div className="relative w-28 h-28 shrink-0">
-            <svg viewBox="0 0 100 100" width="112" height="112" className="block text-muted-foreground">
+            {/* Ring and text are both sized in rem, so what fits at one phone width fits at all. */}
+            <svg viewBox="0 0 100 100" className="block h-full w-full text-muted-foreground">
               <circle cx="50" cy="50" r="36" stroke="currentColor" strokeWidth="10" fill="none" opacity="0.35" />
               {segments.map((seg) => {
                 const active = selectedId === seg.id;
@@ -228,13 +236,16 @@ export const FinanceOverviewCard: React.FC<OverviewCardProps> = ({
                 );
               })}
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-1">
-              <p className="text-[10px] text-muted-foreground">{selected ? centerLabel : 'No data'}</p>
-              <p className="text-sm font-bold leading-tight">
-                {selected ? formatCurrency(selected.total) : formatCurrency(0)}
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center tracking-tight px-1">
+              <p className="text-[0.625rem] text-muted-foreground">{selected ? centerLabel : 'No data'}</p>
+              <p
+                className={`whitespace-nowrap font-bold leading-tight ${centerAmountClass}`}
+                title={formatCurrency(centerTotal)}
+              >
+                {centerAmount}
               </p>
               {selected && (
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[0.625rem] text-muted-foreground mt-0.5">
                   {Math.round(selected.pct * 100)}%
                 </p>
               )}
